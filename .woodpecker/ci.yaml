@@ -1,0 +1,37 @@
+clone:
+  git:
+    image: woodpeckerci/plugin-git:2.10.0@sha256:0f06b03ec33137b556c77538563f66c400339052d0c5199d4c3ad1a2a37e1964
+    settings:
+      depth: 1
+
+when:
+  - event: push
+    branch: [dev, main]
+  - event: pull_request
+  - event: manual
+
+# Releases are not built here: a tag runs .github/workflows/release.yml, because only GitHub Actions can sign the
+# build attestation the plugin index checks.
+steps:
+  - name: test
+    image: rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+    environment:
+      RUSTUP_TOOLCHAIN: "1.100.1"
+    commands:
+      - rustup target add wasm32-unknown-unknown
+      - rustup component add rustfmt clippy
+      - cargo fmt --check
+      - cargo clippy --locked --all-targets -- -D warnings
+      - cargo test --locked
+      - cargo build --release --locked --target wasm32-unknown-unknown
+      - cp target/wasm32-unknown-unknown/release/typetype_plugin_peertube.wasm peertube.wasm
+      - sha256sum peertube.wasm
+
+  - name: validate
+    image: golang:1.27.4-alpine3.24@sha256:0a5f7fe796599ff487605987432e7619ae45beeb2fba4c2ce0b907879932aebf
+    commands:
+      - apk add --no-cache git
+      - git clone --depth 1 --branch dev https://github.com/TypeType-Video/TypeType-Server-Go /tmp/server
+      - (cd /tmp/server && CGO_ENABLED=0 go build -o /tmp/typetype-plugin ./cmd/typetype-plugin)
+      - /tmp/typetype-plugin validate peertube.wasm
+      - /tmp/typetype-plugin test peertube.wasm
