@@ -37,6 +37,17 @@ pub struct Label {
     pub label: String,
 }
 
+impl Label {
+    /// PeerTube names an unset category or licence "Unknown" with a null id: it is no value at all.
+    pub fn text(&self) -> String {
+        if self.id.is_null() {
+            String::new()
+        } else {
+            self.label.clone()
+        }
+    }
+}
+
 #[derive(Deserialize, Default)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Video {

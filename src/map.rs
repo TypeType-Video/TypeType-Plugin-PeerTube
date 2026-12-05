@@ -39,8 +39,8 @@ pub fn video(host: &str, v: &api::Video, captions: &[api::Caption]) -> Video {
         like_count: v.likes,
         dislike_count: v.dislikes,
         tags: v.tags.clone(),
-        category: v.category.label.clone(),
-        license: v.licence.label.clone(),
+        category: v.category.text(),
+        license: v.licence.text(),
         streams: streams(v),
         subtitles: captions.iter().filter_map(|c| subtitle(host, c)).collect(),
     }
@@ -198,6 +198,13 @@ mod tests {
         assert_eq!(heights, [(1080, "muxed"), (480, "muxed"), (0, "audio")]);
         assert_eq!(out.subtitles.len(), 1);
         assert_eq!(out.subtitles[0].url, "https://framatube.org/c/de.vtt");
+        assert_eq!(out.category, "Science");
+        let unset: api::Video = serde_json::from_str(
+            r#"{"category":{"id":null,"label":"Unknown"},"licence":{"id":null,"label":"Unknown"}}"#,
+        )
+        .unwrap();
+        let blank = video("framatube.org", &unset, &[]);
+        assert_eq!((blank.category.as_str(), blank.license.as_str()), ("", ""));
     }
 
     #[test]
