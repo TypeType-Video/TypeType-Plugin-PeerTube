@@ -73,7 +73,7 @@ pub fn manifest() -> serde_json::Value {
         "api": 1,
         "name": "PeerTube",
         "description": "Videos, channels and comments from the PeerTube instances you choose, including what they federate.",
-        "license": "GPL-3.0-only",
+        "license": "AGPL-3.0-only",
         "homepage": "https://github.com/TypeType-Video/TypeType-Plugin-PeerTube",
         "capabilities": ["search", "video", "channel", "comments", "trending"],
         "network": {"fetch": ["setting:instances"], "media": ["*"], "urls": ["setting:instances"]},

@@ -47,4 +47,5 @@ publishes `peertube.wasm` in a release.
 
 ## License
 
-GPL-3.0-only.
+[AGPL-3.0-only](LICENSE), like the TypeType server it runs in. If you run a modified version of this
+plugin for the users of your instance, share its source with them.

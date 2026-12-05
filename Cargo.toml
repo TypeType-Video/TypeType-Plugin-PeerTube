@@ -2,7 +2,7 @@
 name = "typetype-plugin-peertube"
 version = "1.0.0"
 edition = "2024"
-license = "GPL-3.0-only"
+license = "AGPL-3.0-only"
 description = "PeerTube for TypeType"
 repository = "https://github.com/TypeType-Video/TypeType-Plugin-PeerTube"
 publish = false
