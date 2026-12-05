@@ -1,4 +1,10 @@
-# PeerTube for TypeType
+<div align="center">
+  <img src="https://raw.githubusercontent.com/TypeType-Video/TypeType/main/assets/banner.svg" alt="TypeType" width="100%">
+  <h1>PeerTube for TypeType</h1>
+  <p>The official PeerTube plugin for TypeType servers.</p>
+</div>
+
+You want to know the current position of TypeType about AI ? Go check [this](https://github.com/TypeType-Video/TypeType/blob/dev/AI_TRANSPARENCY.md).
 
 The official PeerTube plugin for [TypeType](https://github.com/TypeType-Video). It adds PeerTube to every TypeType
 app: search, videos, channels, comments and trending, from the instances the admin of a TypeType server chooses.
